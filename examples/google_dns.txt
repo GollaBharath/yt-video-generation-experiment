@@ -1,0 +1,9 @@
+What happens when you type google.com?
+
+Every time you visit a website, your browser kicks off a series of network operations that most people never think about. Let's trace exactly what happens from the moment you press Enter.
+
+First, your browser needs to translate the human-readable name google.com into an IP address. It sends a DNS query to your configured resolver — usually your router or ISP. The resolver checks its cache, and if it doesn't have a fresh answer, it walks up the DNS hierarchy: root servers, TLD servers (.com), and finally Google's authoritative name servers. The result — an IP like 142.250.80.46 — gets cached locally so the next lookup is instant.
+
+With the IP in hand, your browser opens a TCP connection on port 443 using a three-way handshake: SYN, SYN-ACK, ACK. Then it negotiates TLS — exchanging certificates, agreeing on a cipher suite, and deriving session keys. This adds one or two round trips before a single byte of HTTP data is sent.
+
+Finally, the browser sends an HTTP/2 GET request. The server responds with HTML, CSS, and JavaScript. The browser parses the HTML, fetches subresources in parallel, runs the JavaScript, and paints the page. All of this typically completes in under a second on a good connection.

@@ -1,0 +1,7 @@
+build/
+logs/
+.cache/
+*.pyc
+__pycache__/
+.env
+*.onnx
